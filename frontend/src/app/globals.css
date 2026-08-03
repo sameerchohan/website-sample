@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+
+  --color-primary-50: #eff6fb;
+  --color-primary-100: #d9e9f4;
+  --color-primary-400: #2f6690;
+  --color-primary-500: #1c4e73;
+  --color-primary-600: #123a58;
+  --color-primary-700: #0d2c44;
+  --color-primary-900: #081b2b;
+
+  --color-accent-400: #f0a339;
+  --color-accent-500: #e8871a;
+  --color-accent-600: #c66c0f;
+
+  --color-success-500: #1e8a4c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-primary-50: var(--color-primary-50);
+  --color-primary-100: var(--color-primary-100);
+  --color-primary-400: var(--color-primary-400);
+  --color-primary-500: var(--color-primary-500);
+  --color-primary-600: var(--color-primary-600);
+  --color-primary-700: var(--color-primary-700);
+  --color-primary-900: var(--color-primary-900);
+
+  --color-accent-400: var(--color-accent-400);
+  --color-accent-500: var(--color-accent-500);
+  --color-accent-600: var(--color-accent-600);
+
+  --color-success-500: var(--color-success-500);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
