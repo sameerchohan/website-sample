@@ -104,20 +104,21 @@ backend/
 
 ## Before this can go live — what I still need from you
 
-The site is fully wired to real copy, but several links/assets weren't provided yet. Everything below lives in
-[`frontend/src/lib/siteConfig.ts`](frontend/src/lib/siteConfig.ts) — components only render a link when the value
-is non-empty, so filling these in is a one-file change:
+Most of this got filled in by scraping the business's real, live site (k-mpw.com) for its actual links, videos,
+and photos — see [`frontend/src/lib/siteConfig.ts`](frontend/src/lib/siteConfig.ts) for all of it. What's left:
 
-- [ ] **Real photos/videos** — the Gallery page and "Movies" section currently show labeled placeholder tiles.
-- [ ] **Business email address** — used for "Email Us" links and the Contact page.
-- [ ] **Two Facebook page URLs** ("Roof Cleaning Houston Texas" and "Roof Cleaning Katy Texas")
-- [ ] **Review profile URLs** — BBB, Google, Angie's List, Yelp, Nextdoor
-- [ ] **Certification body URLs** — Roof Cleaners Institute of America, PWNA, UAMCC, BBB accreditation page
-- [ ] **A real street address**, if you want one public (currently only city/state — many soft-wash businesses
-      intentionally omit this, but it does help local-pack ranking)
+- [ ] **Fresh, unwatermarked project photos** — the 6 before/after pairs on the homepage and Gallery page are the
+      business's real project photos (pulled from their existing site), but they have the *old* site's logo/phone
+      watermark baked into the corner of each image. Fine for now; get new photography before a real launch.
+- [ ] **A real Google Business Profile URL** — the "Google" review link currently falls back to a generic Google
+      search for the business name. Swap in the direct listing URL once you have it (carries the actual star
+      rating into search results).
+- [ ] **A decision on publishing a street address** — found one in the old site's metadata (not shown publicly
+      anywhere on the current site), but publishing an exact home address is a call for the business owner to
+      make, not one I should make unilaterally. Currently only city/state are shown.
 - [ ] **The production domain**, set via `NEXT_PUBLIC_SITE_URL`
 - [ ] **Current coupon/promo details**, if any (the Coupon page currently only points to the free-estimate offer)
-- [ ] **Favicon / logo** — `frontend/public/` is currently empty; add a real favicon and any logo assets
+- [ ] **A real favicon/logo** — `frontend/src/app/favicon.ico` is still the Next.js default
 
 ## Path to production on AWS
 
@@ -140,8 +141,7 @@ Nothing here is locked into a specific host — a few reasonable options once yo
 
 ## GitHub repo
 
-This repo is git-initialized locally with the scaffold committed. `gh` (GitHub CLI) isn't installed in this
-environment, so I couldn't create the remote repository directly — either:
-
-- Install `gh`, run `gh auth login`, then `gh repo create` and I'll push, or
-- Create an empty repo on GitHub yourself and share the URL so I can add it as a remote and push.
+Remote is set to `https://github.com/sameerchohan/website-sample.git` and everything is committed locally, but the
+push is currently rejected: `refusing to allow a Personal Access Token to create or update workflow
+.github/workflows/ci.yml without workflow scope`. Add the `workflow` scope to the token/credential being used
+(classic PAT: https://github.com/settings/tokens → edit → check "workflow"), then push — no other changes needed.
