@@ -26,12 +26,12 @@ const credentials = [
   {
     icon: Wrench,
     title: "Hands-On, Every Job",
-    detail: "Marcus and his crew do every job themselves — nothing is ever subcontracted out.",
+    detail: "Marcus and his crew do every job themselves. Nothing is ever subcontracted out.",
   },
   {
     icon: Users,
     title: "Family-Owned Since 1994",
-    detail: `Houston's oldest roof cleaning company, still run the same way it started ${siteConfig.foundedYear}.`,
+    detail: `Houston's oldest roof cleaning company, still run the same way it started in ${siteConfig.foundedYear}.`,
   },
 ];
 
@@ -46,23 +46,23 @@ export default function AboutPage() {
       />
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[320px_1fr] lg:items-start">
-          <div className="mx-auto w-full max-w-xs lg:mx-0">
-            <div className="relative aspect-square overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+        <div className="grid gap-12 lg:grid-cols-[380px_1fr] lg:items-start">
+          <div className="mx-auto w-full max-w-sm lg:mx-0">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-slate-200 shadow-md">
               <Image
                 src={siteConfig.owner.photo}
                 alt={`${siteConfig.owner.name}, owner of ${siteConfig.shortName}`}
                 fill
-                sizes="320px"
+                sizes="(min-width: 1024px) 380px, 90vw"
                 className="object-cover"
                 priority
               />
-              <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-black/40 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_50px_20px_rgba(15,23,42,0.35)]" />
             </div>
             <blockquote className="mt-5 border-l-2 border-accent-500 pl-4 text-lg font-semibold italic text-slate-700">
               &ldquo;{siteConfig.owner.quote}&rdquo;
             </blockquote>
-            <p className="mt-2 text-sm text-slate-500">&mdash; {siteConfig.owner.name}, Owner</p>
+            <p className="mt-2 text-sm text-slate-500">{siteConfig.owner.name}, Owner</p>
           </div>
 
           <div>
@@ -73,20 +73,19 @@ export default function AboutPage() {
               {siteConfig.owner.name} founded {siteConfig.shortName} in {siteConfig.foundedYear}, back when
               &ldquo;roof cleaning&rdquo; still meant a garden hose and good intentions for most contractors. Over
               three decades later, he&apos;s a Master Certified Roof Cleaning Instructor for the Roof Cleaning
-              Institute of America &mdash; meaning he doesn&apos;t just clean roofs, he trains other roof cleaners
-              on how to do it without causing damage.
+              Institute of America, which means he doesn&apos;t just clean roofs. He trains other roof cleaners on
+              how to do it without causing damage.
             </p>
             <p className="mt-4 leading-relaxed text-slate-600">
               That distinction matters. Most low-pressure &ldquo;soft washing&rdquo; companies in Houston have been
-              around a few years. {siteConfig.shortName} has been around since before most of them were founded,
-              which means {siteConfig.owner.firstName}
-              {" "}has already seen every shortcut, every bad chemical, and
-              every pressure-washer-shaped mistake that can ruin a roof &mdash; and built his process specifically
-              to avoid all of them.
+              around a few years. {siteConfig.shortName} has been around since before most of them were founded, so
+              {" "}{siteConfig.owner.firstName} has already seen every shortcut, every bad chemical, and every
+              pressure-washer-shaped mistake that can ruin a roof, and he built his process specifically to avoid
+              all of them.
             </p>
             <p className="mt-4 leading-relaxed text-slate-600">
-              He still gives every estimate in person, still runs every job himself, and still believes &mdash; as
-              he puts it &mdash; that &ldquo;{siteConfig.quote}&rdquo;
+              He still gives every estimate in person, still runs every job himself, and still believes what he
+              tells every customer: &ldquo;{siteConfig.quote}&rdquo;
             </p>
 
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
@@ -106,7 +105,7 @@ export default function AboutPage() {
 
       <CTASection
         title={`Talk to ${siteConfig.owner.firstName} Directly`}
-        subtitle="No call centers, no sales reps — request an estimate and you'll hear back from the person who'll actually be on your roof."
+        subtitle="No call centers, no sales reps. Request an estimate and you'll hear back from the person who'll actually be on your roof."
       />
     </>
   );

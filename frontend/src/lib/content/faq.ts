@@ -29,7 +29,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "Do you use a pressure washer to clean my roof?",
         answer:
-          "No. We never use a pressure washer or a \"pitch witch\" on a roof — pressure destroys shingles and tile and is not ARMA-approved. Our soft-wash process uses a 12-volt or air pump to apply cleaning solution at no pressure.",
+          "No. We never use a pressure washer or a \"pitch witch\" on a roof. Pressure destroys shingles and tile and is not ARMA-approved. Our soft-wash process uses a 12-volt or air pump to apply cleaning solution at no pressure.",
       },
       {
         question: "How do you protect my landscaping during roof cleaning?",
@@ -39,7 +39,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "What warranty do you offer on roof cleaning?",
         answer:
-          "Every roof we clean is backed by our Exclusive 5-Year Spot-Free Limited Warranty. We don't believe in maintenance contracts — repeat customers get a discount instead.",
+          "Every roof we clean is backed by our Exclusive 5-Year Spot-Free Limited Warranty. We don't believe in maintenance contracts. Repeat customers get a discount instead.",
       },
     ],
   },
@@ -59,7 +59,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: "Do you do the power washing yourself, or subcontract it?",
-        answer: "We do all power washing ourselves — we never subcontract the work to anyone else.",
+        answer: "We do all power washing ourselves. We never subcontract the work to anyone else.",
       },
       {
         question: "Will power washing strip the paint off my house?",
@@ -69,7 +69,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "How often should I have my home power washed?",
         answer:
-          "For optimum results we recommend power washing every 18 months on all painted exterior surfaces — hardi plank, wood, brick, stucco, vinyl siding, aluminum, or pressed wood.",
+          "For optimum results we recommend power washing every 18 months on all painted exterior surfaces: hardi plank, wood, brick, stucco, vinyl siding, aluminum, or pressed wood.",
       },
     ],
   },
@@ -80,12 +80,12 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "When is pressure washing the right method?",
         answer:
-          "Pressure washing is best reserved for concrete — driveways, walkways, and patios. Used on siding, roofs, wood, or brick, high pressure can force water behind siding, strip paint, blow granules off shingles, scar wood, and even damage older or poorly mortared brick.",
+          "Pressure washing is best reserved for concrete: driveways, walkways, and patios. Used on siding, roofs, wood, or brick, high pressure can force water behind siding, strip paint, blow granules off shingles, scar wood, and even damage older or poorly mortared brick.",
       },
       {
         question: "Is hot water better for cleaning my house?",
         answer:
-          "No — that's a common but misleading claim. Hot water can damage asphalt shingles and wood and warp vinyl siding. It's mainly useful for removing gum or tar from commercial surfaces, not for residential house washing.",
+          "No, that's a common but misleading claim. Hot water can damage asphalt shingles and wood and warp vinyl siding. It's mainly useful for removing gum or tar from commercial surfaces, not for residential house washing.",
       },
     ],
   },

@@ -17,7 +17,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Request Your Free Onsite Estimate"
-        subtitle="We never quote roof cleaning, power washing, or pressure washing over the phone — a quick look at the property means the price we give is the price you pay. Call now or send the details below."
+        subtitle="We never quote roof cleaning, power washing, or pressure washing over the phone. A quick look at the property means the price we give is the price you pay. Call now or send the details below."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact", href: "/contact" }]}
       />
 
@@ -46,7 +46,7 @@ export default function ContactPage() {
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-primary-600" aria-hidden="true" />
                   <span>
                     <span className="block text-sm text-slate-500">Email</span>
-                    <span className="block text-sm text-slate-500">Use the form &mdash; direct email coming soon</span>
+                    <span className="block text-sm text-slate-500">Use the form below, direct email coming soon</span>
                   </span>
                 </div>
               )}

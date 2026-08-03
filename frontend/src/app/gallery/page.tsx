@@ -20,7 +20,7 @@ export default function GalleryPage() {
       <PageHero
         eyebrow="Portfolio"
         title="Our Work"
-        subtitle="Real jobs, before and after — drag the slider to see the difference. This is our actual work around Katy and Houston, not stock photography."
+        subtitle="Real jobs, before and after. Drag the slider to see the difference. This is our actual work around Katy and Houston, not stock photography."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Our Work", href: "/gallery" }]}
       />
 

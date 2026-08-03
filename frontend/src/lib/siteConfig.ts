@@ -121,13 +121,13 @@ export const siteConfig = {
   warranty: {
     headline: "Exclusive 5-Year Spot-Free Limited Warranty",
     detail:
-      "Every roof we clean is backed by our Exclusive 5-Year Spot-Free Limited Warranty — no maintenance contracts, ever. Repeat customers get a discount instead.",
+      "Every roof we clean is backed by our Exclusive 5-Year Spot-Free Limited Warranty. No maintenance contracts, ever. Repeat customers get a discount instead.",
   },
 
   freeEstimate: {
     headline: "Free Onsite Estimates",
     detail:
-      "We never quote roof cleaning, power washing, or pressure washing over the phone. Too many variables (dirt level, landscaping, water access, and accessibility) affect the price. A free onsite estimate means the price we quote is the price you pay — no last-minute surprises.",
+      "We never quote roof cleaning, power washing, or pressure washing over the phone. Too many variables (dirt level, landscaping, water access, and accessibility) affect the price. A free onsite estimate means the price we quote is the price you pay, no last-minute surprises.",
   },
 } as const;
 

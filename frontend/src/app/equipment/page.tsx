@@ -6,7 +6,7 @@ import { CTASection } from "@/components/CTASection";
 export const metadata: Metadata = {
   title: "Our Equipment | Low-Pressure Soft Washing Process",
   description:
-    "The equipment and ARMA-approved solutions behind our damage-free roof cleaning and power washing process — no pressure washers, no pitch witches.",
+    "The equipment and ARMA-approved solutions behind our damage-free roof cleaning and power washing process. No pressure washers, no pitch witches.",
   alternates: { canonical: "/equipment" },
 };
 
@@ -15,7 +15,7 @@ const equipment = [
     icon: Gauge,
     title: "12-Volt & Air Pump Sprayers",
     detail:
-      "Cleaning solution is applied at no pressure — comparable to a garden hose hand sprayer — so shingles, tile, siding, and paint are never blasted or damaged.",
+      "Cleaning solution is applied at no pressure, comparable to a garden hose hand sprayer, so shingles, tile, siding, and paint are never blasted or damaged.",
   },
   {
     icon: FlaskConical,
@@ -33,7 +33,7 @@ const equipment = [
     icon: ShieldOff,
     title: "What We Don't Use",
     detail:
-      "No pressure washers or \"pitch witches\" on roofs, no muriatic acid or sodium hydroxide, and no hot water — all of which risk damaging your roof, siding, or landscaping.",
+      "No pressure washers or \"pitch witches\" on roofs, no muriatic acid or sodium hydroxide, and no hot water. All of these risk damaging your roof, siding, or landscaping.",
   },
 ];
 

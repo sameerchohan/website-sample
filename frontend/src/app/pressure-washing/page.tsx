@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const serviceJsonLd = buildServiceJsonLd({
   name: "Pressure Washing",
   description:
-    "High-pressure cleaning for concrete flatwork — driveways, walkways, porches, and patios — in Katy and greater Houston.",
+    "High-pressure cleaning for concrete flatwork: driveways, walkways, porches, and patios, in Katy and greater Houston.",
   url: "/pressure-washing",
 });
 
@@ -29,7 +29,7 @@ const badUses = [
   {
     title: "Wood, siding & brick",
     detail:
-      "Wood, paint, and brick are softer than you'd think — high pressure scars wood, strips paint, and can crack older or poorly mortared brick.",
+      "Wood, paint, and brick are softer than you'd think. High pressure scars wood, strips paint, and can crack older or poorly mortared brick.",
   },
   {
     title: "Stucco",
@@ -44,7 +44,7 @@ export default function PressureWashingPage() {
       <PageHero
         eyebrow="Pressure Washing"
         title="Pressure Washing Should Only Be Used on Concrete"
-        subtitle="Many inexperienced contractors lean on pressure washing to clean an entire house — that's the wrong method. Pressure washing blasts away visible mold and algae without killing the spores underneath, so it grows right back, and it can force water behind siding where mold problems you can't see or clean take hold."
+        subtitle="Many inexperienced contractors lean on pressure washing to clean an entire house, and that's the wrong method. Pressure washing blasts away visible mold and algae without killing the spores underneath, so it grows right back, and it can force water behind siding where mold problems you can't see or clean take hold."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Pressure Washing", href: "/pressure-washing" }]}
       />
 
@@ -54,7 +54,7 @@ export default function PressureWashingPage() {
             <CheckCircle2 className="h-8 w-8 text-success-500" aria-hidden="true" />
             <h2 className="mt-3 text-xl font-bold text-slate-900">What Pressure Washing Is Good For</h2>
             <p className="mt-2 text-sm text-slate-700">
-              High-pressure water is the right tool for flatwork — concrete surfaces that can take the force
+              High-pressure water is the right tool for flatwork: concrete surfaces that can take the force
               without damage.
             </p>
             <ul className="mt-4 space-y-2">
@@ -72,7 +72,7 @@ export default function PressureWashingPage() {
             <h2 className="mt-3 text-xl font-bold text-slate-900">What It Damages</h2>
             <p className="mt-2 text-sm text-slate-700">
               Using pressure on the wrong surface can cause thousands of dollars in damage. Contractors who don&apos;t
-              use professional-grade cleaning solutions have to rely on brute-force pressure instead — at your
+              use professional-grade cleaning solutions have to rely on brute-force pressure instead, at your
               home&apos;s expense.
             </p>
             <div className="mt-4 space-y-3">
@@ -99,7 +99,7 @@ export default function PressureWashingPage() {
               <p className="mt-3 text-slate-400">
                 Hot water should not be used to clean residential homes. It can damage asphalt shingles and wood
                 and warp vinyl siding, and it can harm your yard and landscaping. This kind of claim is a desperate
-                sales tactic — hot water is mainly used for removing bubble gum and tar from commercial properties,
+                sales tactic. Hot water is mainly used for removing bubble gum and tar from commercial properties,
                 not for washing houses.
               </p>
             </div>
@@ -113,7 +113,7 @@ export default function PressureWashingPage() {
         <p className="mx-auto mt-3 max-w-2xl text-slate-600">
           If it&apos;s concrete, it&apos;s pressure washing. If it&apos;s your roof, siding, wood, or brick, it&apos;s
           power washing (low pressure). Not sure? Tell us what&apos;s dirty and we&apos;ll tell you the right,
-          damage-free way to clean it — free of charge.
+          damage-free way to clean it, free of charge.
         </p>
       </section>
 

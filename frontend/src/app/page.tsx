@@ -47,32 +47,11 @@ export default function HomePage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-primary-900">
-        <Image
-          src="/images/hero/roofline.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
+        <Image src="/images/hero/roofline.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-primary-900/96 via-primary-900/88 to-primary-800/70" />
 
         <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-24">
           <div className="flex flex-col justify-center text-white">
-            <Link href="/about" className="mb-6 flex w-fit items-center gap-3 rounded-full bg-white/10 py-1.5 pl-1.5 pr-4 backdrop-blur-sm transition-colors hover:bg-white/15">
-              <Image
-                src={siteConfig.owner.photo}
-                alt={siteConfig.owner.name}
-                width={36}
-                height={36}
-                className="h-9 w-9 rounded-full border border-white/50 object-cover object-top"
-              />
-              <span className="text-xs leading-tight">
-                <span className="block font-semibold text-white">{siteConfig.owner.name}, Owner</span>
-                <span className="block text-primary-200">Cleaning roofs since {siteConfig.foundedYear}</span>
-              </span>
-            </Link>
-
             <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-accent-400">
               <Droplets className="h-3.5 w-3.5" aria-hidden="true" />
               {siteConfig.tagline}
@@ -82,7 +61,7 @@ export default function HomePage() {
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-primary-100">
               Family-owned and operating since {siteConfig.foundedYear}, {siteConfig.shortName}
-              {" "}restores roofs, homes, and hardscapes with a low-pressure, damage-free clean &mdash; backed by a
+              {" "}restores roofs, homes, and hardscapes with a low-pressure, damage-free clean, backed by a
               5-year warranty and free onsite estimates.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -96,19 +75,33 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white p-6 shadow-xl sm:p-8">
-            <p className="text-sm font-bold uppercase tracking-wide text-accent-600">Sound familiar?</p>
-            <div className="mt-4 space-y-3.5">
-              {painPoints.map((point) => (
-                <div key={point} className="flex items-start gap-3">
-                  <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
-                  <p className="text-sm text-slate-700 sm:text-[15px]">{point}</p>
-                </div>
-              ))}
+          <div className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <div className="relative aspect-[4/5] w-full">
+              <Image
+                src={siteConfig.owner.photo}
+                alt={`${siteConfig.owner.name}, owner of ${siteConfig.shortName}`}
+                fill
+                sizes="(min-width: 1024px) 384px, 90vw"
+                className="object-cover"
+                priority
+              />
+              <div className="absolute inset-0 shadow-[inset_0_0_50px_20px_rgba(15,23,42,0.35)]" />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent px-5 pb-4 pt-16">
+                <p className="text-xl font-extrabold text-white">{siteConfig.owner.name}</p>
+                <p className="text-sm font-medium text-primary-100">Owner, {siteConfig.shortName}</p>
+              </div>
             </div>
-            <div className="mt-6 flex items-center gap-2 rounded-lg bg-success-500/10 px-4 py-3">
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-success-500" aria-hidden="true" />
-              <p className="text-sm font-semibold text-slate-800">Help is on the way &mdash; and the estimate is free.</p>
+            <div className="p-6">
+              <blockquote className="text-base font-semibold italic text-slate-700">
+                &ldquo;{siteConfig.owner.quote}&rdquo;
+              </blockquote>
+              <p className="mt-3 text-sm text-slate-600">{siteConfig.owner.credential}.</p>
+              <Link
+                href="/about"
+                className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary-600 hover:underline"
+              >
+                Read my story <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>
@@ -119,14 +112,36 @@ export default function HomePage() {
         <TrustBadges />
       </section>
 
-      {/* Services */}
+      {/* Sound familiar */}
       <section className="bg-slate-50">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Sound Familiar?</h2>
+            <p className="mt-2 text-slate-600">If any of this is going on at your house, we can help.</p>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {painPoints.map((point) => (
+              <div key={point} className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-accent-500" aria-hidden="true" />
+                <p className="text-sm text-slate-700">{point}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mx-auto mt-8 flex max-w-xl items-center justify-center gap-2 rounded-lg bg-success-500/10 px-4 py-3">
+            <CheckCircle2 className="h-5 w-5 shrink-0 text-success-500" aria-hidden="true" />
+            <p className="text-sm font-semibold text-slate-800">Help is on the way, and the estimate is free.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section>
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">Our Services</h2>
             <p className="mx-auto mt-3 max-w-2xl text-slate-600">
-              Exterior cleaning services that make your roof, home, and property look their absolute best &mdash;
-              while saving you money by making your roof and paint last longer.
+              Exterior cleaning services that make your roof, home, and property look their absolute best, while
+              saving you money by making your roof and paint last longer.
             </p>
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -155,15 +170,15 @@ export default function HomePage() {
       {/* Meet the owner */}
       <section className="bg-primary-900">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[auto_1fr] lg:items-center lg:px-8">
-          <div className="relative mx-auto h-40 w-40 overflow-hidden rounded-2xl border-2 border-white/20 shadow-xl lg:mx-0">
+          <div className="relative mx-auto h-56 w-56 overflow-hidden rounded-2xl border-2 border-white/20 shadow-xl lg:mx-0">
             <Image
               src={siteConfig.owner.photo}
               alt={`${siteConfig.owner.name}, owner of ${siteConfig.shortName}`}
-              width={168}
-              height={168}
-              className="h-full w-full object-cover"
+              fill
+              sizes="224px"
+              className="object-cover"
             />
-            <div className="absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-black/50 to-transparent" />
+            <div className="absolute inset-0 shadow-[inset_0_0_40px_16px_rgba(15,23,42,0.35)]" />
           </div>
           <div className="text-center lg:text-left">
             <p className="text-sm font-bold uppercase tracking-wide text-accent-400">Not a Franchise. Not a Call Center.</p>
@@ -194,8 +209,8 @@ export default function HomePage() {
             <p className="text-sm font-bold uppercase tracking-wide text-accent-600">Our Work</p>
             <h2 className="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">See the Transformation</h2>
             <p className="mt-2 max-w-xl text-slate-600">
-              Drag the slider to see real jobs, before and after. No stock photos &mdash; this is our actual work
-              around Katy and Houston.
+              Drag the slider to see real jobs, before and after. No stock photos, this is our actual work around
+              Katy and Houston.
             </p>
           </div>
           <Link
@@ -275,15 +290,15 @@ export default function HomePage() {
               <ul className="mt-4 space-y-2 text-sm text-slate-600">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-500" aria-hidden="true" />
-                  No last-minute surprises &mdash; the quoted price is the price you pay.
+                  No last-minute surprises. The quoted price is the price you pay.
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-500" aria-hidden="true" />
-                  We do all work ourselves &mdash; never subcontracted.
+                  We do all work ourselves, never subcontracted.
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-500" aria-hidden="true" />
-                  No maintenance contracts &mdash; repeat customers get a discount instead.
+                  No maintenance contracts. Repeat customers get a discount instead.
                 </li>
               </ul>
               <Link
@@ -305,14 +320,14 @@ export default function HomePage() {
             Should You Hire Whoever Offers the Lowest Price?
           </h2>
           <p className="mt-4 leading-relaxed text-slate-400">
-            Maybe &mdash; but not always. The advertised low price may not be the price you pay once add-ons get
-            pitched onsite. Contractors racing to be the lowest bidder often cut corners at your expense, and
-            because startup costs are low, many roof cleaning and power washing companies come and go without ever
-            joining a professional organization or investing in proper equipment, insurance, or training.
+            Maybe, but not always. The advertised low price may not be the price you pay once add-ons get pitched
+            onsite. Contractors racing to be the lowest bidder often cut corners at your expense, and because
+            startup costs are low, many roof cleaning and power washing companies come and go without ever joining
+            a professional organization or investing in proper equipment, insurance, or training.
           </p>
           <p className="mt-4 font-semibold text-white">
             We&apos;re more than a decade older and more experienced than any other roof cleaning company in the
-            Houston area &mdash; we&apos;re not learning on your roof.
+            Houston area. We&apos;re not learning on your roof.
           </p>
         </div>
       </section>
@@ -328,8 +343,8 @@ export default function HomePage() {
             <p className="mt-4 text-slate-600">{siteConfig.warranty.detail}</p>
             <p className="mt-4 text-slate-600">
               We&apos;re professionally certified by the Roof Cleaning Institute of America, Power Washers of North
-              America, and UAMCC for mold and mildew removal on all types of exterior surfaces &mdash; using
-              low-pressure, damage-free water and solutions designed specifically for residential cleaning.
+              America, and UAMCC for mold and mildew removal on all types of exterior surfaces, using low-pressure,
+              damage-free water and solutions designed specifically for residential cleaning.
             </p>
           </div>
           <div className="rounded-2xl bg-primary-50 p-8">
@@ -339,7 +354,7 @@ export default function HomePage() {
                 <li key={cert.abbreviation} className="flex items-center gap-3 text-sm text-slate-700">
                   <ShieldCheck className="h-5 w-5 shrink-0 text-primary-600" aria-hidden="true" />
                   <span>
-                    <span className="font-semibold">{cert.abbreviation}</span> &mdash; {cert.name}
+                    <span className="font-semibold">{cert.abbreviation}:</span> {cert.name}
                   </span>
                 </li>
               ))}

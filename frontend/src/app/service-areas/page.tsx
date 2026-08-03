@@ -7,7 +7,7 @@ import { serviceCities, serviceCounties, serviceSubdivisions } from "@/lib/conte
 export const metadata: Metadata = {
   title: "Service Areas | Roof Cleaning & Power Washing Near You",
   description:
-    "Katy Memorial Roof Cleaning & Power Washing serves Katy, Houston, and the surrounding metro — including Cypress, Fulshear, Sugar Land, Richmond, Rosenberg, Spring, The Woodlands, and more.",
+    "Katy Memorial Roof Cleaning & Power Washing serves Katy, Houston, and the surrounding metro, including Cypress, Fulshear, Sugar Land, Richmond, Rosenberg, Spring, The Woodlands, and more.",
   alternates: { canonical: "/service-areas" },
 };
 
@@ -17,7 +17,7 @@ export default function ServiceAreasPage() {
       <PageHero
         eyebrow="Where We Work"
         title="Roof Cleaning & Power Washing Across Greater Houston"
-        subtitle="Based in Katy, TX, we provide roof cleaning, power washing, and pressure washing throughout the City of Houston, surrounding towns, and the counties and subdivisions listed below. Don't see your neighborhood? Call us — we likely still cover it."
+        subtitle="Based in Katy, TX, we provide roof cleaning, power washing, and pressure washing throughout the City of Houston, surrounding towns, and the counties and subdivisions listed below. Don't see your neighborhood? Call us, we likely still cover it."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Service Areas", href: "/service-areas" }]}
       />
 

@@ -41,7 +41,7 @@ export default function PowerWashingPage() {
       <PageHero
         eyebrow="Power Washing"
         title="Low-Pressure Power Washing for Mold & Mildew Removal"
-        subtitle="Power washing uses low-pressure — about what a garden hose hand sprayer puts out — combined with professional-strength, green cleaning solutions to remove black mold and mildew from your home. No paint is stripped, and your siding's color is restored."
+        subtitle="Power washing uses low-pressure (about what a garden hose hand sprayer puts out) combined with professional-strength, green cleaning solutions to remove black mold and mildew from your home. No paint is stripped, and your siding's color is restored."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Power Washing", href: "/power-washing" }]}
       />
 
@@ -59,7 +59,7 @@ export default function PowerWashingPage() {
             </p>
             <p className="mt-4 text-slate-600">
               Our house wash solutions are green products formulated for the highest level of cleaning, yet 100%
-              safe — they won&apos;t harm your children, plants, pets, or the environment. We don&apos;t use the
+              safe. They won&apos;t harm your children, plants, pets, or the environment. We don&apos;t use the
               box-store cleaners sold at hardware stores; we use professional-strength solutions designed
               specifically for removing mildew.
             </p>
@@ -81,7 +81,7 @@ export default function PowerWashingPage() {
               <div>
                 <h3 className="font-bold text-slate-900">Never Subcontracted</h3>
                 <p className="mt-1 text-sm text-slate-600">
-                  We do all power washing ourselves and never sub the work out — your home is never used to train
+                  We do all power washing ourselves and never sub the work out, so your home is never used to train
                   someone else&apos;s crew.
                 </p>
               </div>
@@ -109,7 +109,7 @@ export default function PowerWashingPage() {
           </h2>
           <p className="mt-4 text-slate-600">
             For optimum results and long-term benefits, we recommend power washing every 18 months on all painted
-            exterior surfaces — hardi plank, wood, brick, stucco, vinyl siding, aluminum, or pressed wood. Once the
+            exterior surfaces: hardi plank, wood, brick, stucco, vinyl siding, aluminum, or pressed wood. Once the
             mold and mildew spores are killed, they don&apos;t come back for at least 18 months.
           </p>
         </div>
@@ -137,7 +137,7 @@ export default function PowerWashingPage() {
 
       <CTASection
         title="Free Onsite Power Washing Estimate"
-        subtitle={`Call ${siteConfig.phone.display} — we'll never quote a power washing job over the phone, because seeing the property first means no surprises for you.`}
+        subtitle={`Call ${siteConfig.phone.display}. We'll never quote a power washing job over the phone, because seeing the property first means no surprises for you.`}
       />
     </>
   );

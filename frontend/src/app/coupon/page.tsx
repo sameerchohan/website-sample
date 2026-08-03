@@ -17,7 +17,7 @@ export default function CouponPage() {
       <PageHero
         eyebrow="Coupon"
         title="Current Offers"
-        subtitle="We don't lock customers into maintenance contracts — instead, repeat customers get a discount. Mention this page when you call or submit a request."
+        subtitle="We don't lock customers into maintenance contracts. Instead, repeat customers get a discount. Mention this page when you call or submit a request."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Coupon", href: "/coupon" }]}
       />
 

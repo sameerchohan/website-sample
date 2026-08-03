@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
           </p>
         </div>
 
-        <p className="text-xs text-slate-400">Last updated: placeholder — set a real date once finalized.</p>
+        <p className="text-xs text-slate-400">Last updated: placeholder, set a real date once finalized.</p>
       </section>
     </>
   );

@@ -7,7 +7,7 @@ import { faqCategories } from "@/lib/content/faq";
 export const metadata: Metadata = {
   title: "FAQ | Roof Cleaning, Power Washing & Pressure Washing Questions",
   description:
-    "Answers to common roof cleaning, power washing, and pressure washing questions — from black streak removal and warranties to why pressure washing can damage your home.",
+    "Answers to common roof cleaning, power washing, and pressure washing questions, from black streak removal and warranties to why pressure washing can damage your home.",
   alternates: { canonical: "/faq" },
 };
 
@@ -54,7 +54,7 @@ export default function FaqPage() {
 
       <CTASection
         title="Still Have Questions?"
-        subtitle="Call us or send a message — we're happy to walk through your specific job before you commit to anything."
+        subtitle="Call us or send a message. We're happy to walk through your specific job before you commit to anything."
       />
     </>
   );

@@ -25,7 +25,7 @@ const savings = [
     icon: TrendingUp,
     title: "Boosts curb appeal",
     detail:
-      "A clean roof makes your home more appealing to friends, family, neighbors, and prospective buyers — helping it look like it has a new roof and sell faster.",
+      "A clean roof makes your home more appealing to friends, family, neighbors, and prospective buyers, helping it look like it has a new roof and sell faster.",
   },
   {
     icon: HeartPulse,
@@ -54,7 +54,7 @@ const processSteps = [
   {
     title: "Apply ARMA-approved solution at no pressure",
     detail:
-      "Using a 12-volt or air pump, we apply chlorine-based roof cleaning solutions approved by the Asphalt Roofing Manufacturers Association (ARMA) — killing the bacteria fungus immediately, with zero pressure on your shingles or tile.",
+      "Using a 12-volt or air pump, we apply chlorine-based roof cleaning solutions approved by the Asphalt Roofing Manufacturers Association (ARMA), killing the bacteria fungus immediately with zero pressure on your shingles or tile.",
   },
   {
     title: "Restore and neutralize",
@@ -71,7 +71,7 @@ const faqJsonLd = {
       name: "Do you use a pressure washer to clean my roof?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. We never use a pressure washer or a \"pitch witch\" on a roof — pressure destroys shingles and tile and is not ARMA-approved. Our soft-wash process uses a 12-volt or air pump to apply cleaning solution at no pressure.",
+        text: "No. We never use a pressure washer or a \"pitch witch\" on a roof. Pressure destroys shingles and tile and is not ARMA-approved. Our soft-wash process uses a 12-volt or air pump to apply cleaning solution at no pressure.",
       },
     },
     {
@@ -142,9 +142,9 @@ export default function RoofCleaningPage() {
             <h3 className="mt-3 text-lg font-bold text-slate-900">What Our Competitors Do</h3>
             <p className="mt-2 text-sm text-slate-700">
               Companies that don&apos;t apply ARMA-approved chlorine-based solutions aren&apos;t killing the
-              bacteria spores growing on your roof — they&apos;re just rinsing away what&apos;s visible. That sets
+              bacteria spores growing on your roof. They&apos;re just rinsing away what&apos;s visible. That sets
               you up for a maintenance contract, because the black streaks come right back. Never let anyone clean
-              your roof with a pressure washer and a &ldquo;pitch witch&rdquo; — it destroys shingles and tile and
+              your roof with a pressure washer and a &ldquo;pitch witch&rdquo;: it destroys shingles and tile and
               voids your roof&apos;s warranty.
             </p>
           </div>
@@ -153,7 +153,7 @@ export default function RoofCleaningPage() {
             <h3 className="mt-3 text-lg font-bold text-slate-900">The {siteConfig.shortName} Difference</h3>
             <p className="mt-2 text-sm text-slate-700">
               We use ARMA-approved, low-pressure soft washing exclusively, and we don&apos;t believe in maintenance
-              contracts. Once the bacteria spores are killed, they don&apos;t come back for years — not months.
+              contracts. Once the bacteria spores are killed, they don&apos;t come back for years, not months.
               Every roof we clean is backed by our Exclusive 5-Year Spot-Free Limited Warranty.
             </p>
           </div>
@@ -184,7 +184,7 @@ export default function RoofCleaningPage() {
 
       <CTASection
         title="Get a Free Roof Cleaning Demonstration"
-        subtitle="Call now for a free estimate — see the ARMA-approved, no-pressure process in action before you commit."
+        subtitle="Call now for a free estimate and see the ARMA-approved, no-pressure process in action before you commit."
       />
     </>
   );

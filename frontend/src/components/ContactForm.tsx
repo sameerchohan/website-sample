@@ -10,7 +10,7 @@ const services = [
   { value: "roof-cleaning", label: "Roof Cleaning" },
   { value: "power-washing", label: "Power Washing (house/siding)" },
   { value: "pressure-washing", label: "Pressure Washing (driveway/patio)" },
-  { value: "not-sure", label: "Not sure — help me decide" },
+  { value: "not-sure", label: "Not sure, help me decide" },
 ];
 
 export function ContactForm() {
@@ -52,7 +52,7 @@ export function ContactForm() {
         <CheckCircle2 className="h-10 w-10 text-success-500" aria-hidden="true" />
         <h3 className="text-lg font-bold text-slate-900">Request received!</h3>
         <p className="text-sm text-slate-600">
-          Thanks for reaching out — we&apos;ll contact you shortly to schedule your free onsite estimate.
+          Thanks for reaching out. We&apos;ll contact you shortly to schedule your free onsite estimate.
         </p>
         <Button variant="outline" onClick={() => setStatus("idle")}>
           Submit another request
@@ -162,7 +162,7 @@ export function ContactForm() {
         Request My Free Estimate
       </Button>
       <p className="text-xs text-slate-500">
-        We never quote over the phone — every estimate starts with a quick look at the property so the price we
+        We never quote over the phone. Every estimate starts with a quick look at the property so the price we
         give is the price you pay.
       </p>
     </form>
