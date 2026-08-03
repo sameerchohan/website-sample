@@ -85,7 +85,6 @@ export default function HomePage() {
                 className="object-cover"
                 priority
               />
-              <div className="absolute inset-0 shadow-[inset_0_0_50px_20px_rgba(15,23,42,0.35)]" />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent px-5 pb-4 pt-16">
                 <p className="text-xl font-extrabold text-white">{siteConfig.owner.name}</p>
                 <p className="text-sm font-medium text-primary-100">Owner, {siteConfig.shortName}</p>
@@ -178,7 +177,6 @@ export default function HomePage() {
               sizes="224px"
               className="object-cover"
             />
-            <div className="absolute inset-0 shadow-[inset_0_0_40px_16px_rgba(15,23,42,0.35)]" />
           </div>
           <div className="text-center lg:text-left">
             <p className="text-sm font-bold uppercase tracking-wide text-accent-400">Not a Franchise. Not a Call Center.</p>

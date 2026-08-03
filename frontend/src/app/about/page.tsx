@@ -57,7 +57,6 @@ export default function AboutPage() {
                 className="object-cover"
                 priority
               />
-              <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_50px_20px_rgba(15,23,42,0.35)]" />
             </div>
             <blockquote className="mt-5 border-l-2 border-accent-500 pl-4 text-lg font-semibold italic text-slate-700">
               &ldquo;{siteConfig.owner.quote}&rdquo;
