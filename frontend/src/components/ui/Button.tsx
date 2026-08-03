@@ -4,24 +4,25 @@ import clsx from "clsx";
 
 const variants = {
   primary:
-    "bg-accent-500 text-white hover:bg-accent-600 focus-visible:outline-accent-600 shadow-sm",
+    "bg-accent-500 text-white hover:bg-accent-600 focus-visible:outline-accent-600 shadow-md shadow-accent-600/20 hover:shadow-lg hover:shadow-accent-600/25",
   secondary:
-    "bg-primary-600 text-white hover:bg-primary-700 focus-visible:outline-primary-700 shadow-sm",
+    "bg-primary-600 text-white hover:bg-primary-700 focus-visible:outline-primary-700 shadow-md shadow-primary-900/15 hover:shadow-lg hover:shadow-primary-900/20",
   outline:
-    "bg-white text-primary-600 border-2 border-primary-600 hover:bg-primary-50 focus-visible:outline-primary-600",
-  ghost: "bg-transparent text-white border-2 border-white/70 hover:bg-white/10 focus-visible:outline-white",
+    "bg-white text-primary-700 border border-slate-300 hover:border-primary-400 hover:bg-primary-50 focus-visible:outline-primary-600 shadow-sm",
+  ghost: "bg-white/10 text-white border border-white/40 hover:bg-white/15 hover:border-white/60 focus-visible:outline-white backdrop-blur-sm",
 };
 
 const sizes = {
-  md: "px-5 py-2.5 text-sm",
-  lg: "px-7 py-3.5 text-base",
+  sm: "px-4 py-2 text-sm rounded-lg",
+  md: "px-6 py-3 text-sm rounded-lg",
+  lg: "px-8 py-4 text-base rounded-xl",
 };
 
 type ButtonVariant = keyof typeof variants;
 type ButtonSize = keyof typeof sizes;
 
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 font-semibold tracking-tight transition-all duration-150 hover:-translate-y-px active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 whitespace-nowrap";
 
 type LinkButtonProps = {
   href: string;

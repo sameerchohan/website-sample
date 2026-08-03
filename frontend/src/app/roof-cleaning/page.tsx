@@ -4,6 +4,14 @@ import { PageHero } from "@/components/PageHero";
 import { CTASection } from "@/components/CTASection";
 import { JsonLd } from "@/components/JsonLd";
 import { siteConfig } from "@/lib/siteConfig";
+import { buildServiceJsonLd } from "@/lib/schema";
+
+const serviceJsonLd = buildServiceJsonLd({
+  name: "Roof Cleaning",
+  description:
+    "Low-pressure, ARMA-approved soft washing that removes black streaks (gloeocapsa magma) from composition shingle and tile roofs without voiding the manufacturer's warranty.",
+  url: "/roof-cleaning",
+});
 
 export const metadata: Metadata = {
   title: "Roof Cleaning in Katy & Houston, TX | Black Streak Removal",
@@ -80,6 +88,7 @@ const faqJsonLd = {
 export default function RoofCleaningPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd} />
       <JsonLd data={faqJsonLd} />
       <PageHero
         eyebrow="Roof Cleaning"
@@ -90,7 +99,7 @@ export default function RoofCleaningPage() {
 
       {/* Savings */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Roof Cleaning Saves You Money</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Roof Cleaning Saves You Money</h2>
         <p className="mt-3 max-w-3xl text-slate-600">
           The savings from roof cleaning pay for themselves within our Exclusive 5-Year Warranty:
         </p>
@@ -110,7 +119,7 @@ export default function RoofCleaningPage() {
       {/* Process */}
       <section className="bg-slate-50">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Our Roof Cleaning Procedure</h2>
+          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Our Roof Cleaning Procedure</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
             {processSteps.map((step, index) => (
               <div key={step.title} className="rounded-xl bg-white p-6 shadow-sm">
@@ -155,12 +164,12 @@ export default function RoofCleaningPage() {
       <section className="bg-primary-50">
         <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 lg:px-8">
           <Leaf className="mx-auto h-8 w-8 text-primary-600" aria-hidden="true" />
-          <h2 className="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
             ARMA-Compliant, Professionally Certified
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-slate-600">
-            {siteConfig.shortName} adheres to the Asphalt Roofing Manufacturers Association&apos;s technical
-            bulletin for roof cleaning and is certified by the Roof Cleaners Institute of America, Power Washers of
+            {siteConfig.shortName}{" "}adheres to the Asphalt Roofing Manufacturers Association&apos;s technical
+            bulletin for roof cleaning and is certified by the Roof Cleaning Institute of America, Power Washers of
             North America, and UAMCC.
           </p>
           <div className="mx-auto mt-8 flex max-w-md items-center justify-center gap-3 rounded-xl bg-white p-6 shadow-sm">

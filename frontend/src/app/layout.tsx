@@ -86,12 +86,14 @@ export default function RootLayout({
       "Brookshire, TX",
     ],
     priceRange: "$$",
-    sameAs: [siteConfig.social.facebookHouston, siteConfig.social.facebookKaty].filter(Boolean),
+    sameAs: [siteConfig.social.facebookPage, siteConfig.social.facebookGroup, siteConfig.social.youtube].filter(
+      Boolean,
+    ),
   };
 
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col pb-16 md:pb-0">
+      <body className="flex min-h-full flex-col pb-16 lg:pb-0">
         <JsonLd data={localBusinessJsonLd} />
         <Header />
         <main className="flex-1">{children}</main>

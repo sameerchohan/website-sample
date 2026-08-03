@@ -37,7 +37,7 @@ export default function FaqPage() {
       <section className="mx-auto max-w-4xl space-y-14 px-4 py-16 sm:px-6 lg:px-8">
         {faqCategories.map((category) => (
           <div key={category.slug} id={category.slug} className="scroll-mt-24">
-            <h2 className="text-xl font-extrabold text-slate-900">{category.category}</h2>
+            <h2 className="text-xl font-extrabold tracking-tight text-slate-900">{category.category}</h2>
             <div className="mt-4 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
               {category.items.map((item) => (
                 <details key={item.question} className="group px-6 py-4">

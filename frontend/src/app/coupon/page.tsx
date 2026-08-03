@@ -24,7 +24,7 @@ export default function CouponPage() {
       <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="rounded-2xl border-2 border-dashed border-accent-500 bg-accent-500/5 p-8 text-center">
           <Gift className="mx-auto h-9 w-9 text-accent-600" aria-hidden="true" />
-          <h2 className="mt-3 text-2xl font-extrabold text-slate-900">{siteConfig.freeEstimate.headline}</h2>
+          <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900">{siteConfig.freeEstimate.headline}</h2>
           <p className="mx-auto mt-2 max-w-lg text-sm text-slate-600">{siteConfig.freeEstimate.detail}</p>
         </div>
 

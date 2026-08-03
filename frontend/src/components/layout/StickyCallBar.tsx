@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/siteConfig";
  */
 export function StickyCallBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t border-slate-200 bg-white shadow-[0_-2px_10px_rgba(0,0,0,0.08)] md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t border-slate-200 bg-white shadow-[0_-2px_10px_rgba(0,0,0,0.08)] lg:hidden">
       <a
         href={siteConfig.phone.href}
         className="flex items-center justify-center gap-2 bg-primary-700 py-3.5 text-sm font-bold text-white"

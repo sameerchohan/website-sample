@@ -1,22 +1,27 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Phone,
   ShieldCheck,
   Droplets,
   Waves,
-  CircleOff,
+  AlertCircle,
   Bug,
   Clock,
   Home as HomeIcon,
   CheckCircle2,
+  ArrowRight,
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { ServiceCard } from "@/components/ServiceCard";
 import { TrustBadges } from "@/components/TrustBadges";
 import { CTASection } from "@/components/CTASection";
 import { ReviewLinks } from "@/components/ReviewLinks";
+import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
+import { VideoEmbed } from "@/components/VideoEmbed";
 import { siteConfig } from "@/lib/siteConfig";
+import { beforeAfterShowcase, videoLibrary } from "@/lib/content/gallery";
 
 export const metadata: Metadata = {
   title: "Roof Cleaning, Power Washing & Pressure Washing in Katy & Houston, TX",
@@ -26,32 +31,59 @@ export const metadata: Metadata = {
 };
 
 const painPoints = [
-  "Is your HOA sending you nasty letters?",
-  "Is your drive, sidewalk, patio, or pool deck black with mold?",
-  "Is green mildew on your house causing the paint to fail?",
-  "Would you like to be free of the nests made by mud daubers, wasps, and spiders?",
-  "Is your roof in need of cleaning because black streaks are degrading it?",
-  "Do you wish you had more time to do the things you love?",
+  "Your HOA is sending you nasty letters",
+  "Your drive, sidewalk, patio, or pool deck is black with mold",
+  "Green mildew on your house is causing the paint to fail",
+  "Mud daubers, wasps, and spiders keep nesting on your home",
+  "Black streaks are degrading your roof",
+  "You'd rather spend your weekend doing anything else",
 ];
+
+const homeShowcase = beforeAfterShowcase.slice(0, 3);
+const homeVideos = videoLibrary.slice(0, 2);
 
 export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-primary-700">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
+      <section className="relative overflow-hidden bg-primary-900">
+        <Image
+          src="/images/hero/roofline.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary-900/96 via-primary-900/88 to-primary-800/70" />
+
+        <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-24">
           <div className="flex flex-col justify-center text-white">
+            <Link href="/about" className="mb-6 flex w-fit items-center gap-3 rounded-full bg-white/10 py-1.5 pl-1.5 pr-4 backdrop-blur-sm transition-colors hover:bg-white/15">
+              <Image
+                src={siteConfig.owner.photo}
+                alt={siteConfig.owner.name}
+                width={36}
+                height={36}
+                className="h-9 w-9 rounded-full border border-white/50 object-cover object-top"
+              />
+              <span className="text-xs leading-tight">
+                <span className="block font-semibold text-white">{siteConfig.owner.name}, Owner</span>
+                <span className="block text-primary-200">Cleaning roofs since {siteConfig.foundedYear}</span>
+              </span>
+            </Link>
+
             <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-accent-400">
               <Droplets className="h-3.5 w-3.5" aria-hidden="true" />
               {siteConfig.tagline}
             </span>
-            <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
               Houston&apos;s Oldest Roof Cleaning &amp; Power Washing Company
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-primary-100">
-              Family-owned and operating since {siteConfig.foundedYear}, {siteConfig.shortName} restores roofs,
-              homes, and hardscapes with a low-pressure, damage-free clean &mdash; backed by a 5-year warranty and
-              free onsite estimates.
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-primary-100">
+              Family-owned and operating since {siteConfig.foundedYear}, {siteConfig.shortName}
+              {" "}restores roofs, homes, and hardscapes with a low-pressure, damage-free clean &mdash; backed by a
+              5-year warranty and free onsite estimates.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={siteConfig.phone.href} size="lg">
@@ -64,14 +96,20 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-center gap-4 rounded-2xl bg-white/5 p-6 backdrop-blur-sm">
-            {painPoints.map((point) => (
-              <div key={point} className="flex items-start gap-3 text-primary-50">
-                <CircleOff className="mt-0.5 h-5 w-5 shrink-0 text-accent-400" aria-hidden="true" />
-                <p className="text-sm sm:text-base">{point}</p>
-              </div>
-            ))}
-            <p className="mt-2 text-sm font-semibold text-accent-400">Well, help is on the way.</p>
+          <div className="rounded-2xl bg-white p-6 shadow-xl sm:p-8">
+            <p className="text-sm font-bold uppercase tracking-wide text-accent-600">Sound familiar?</p>
+            <div className="mt-4 space-y-3.5">
+              {painPoints.map((point) => (
+                <div key={point} className="flex items-start gap-3">
+                  <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
+                  <p className="text-sm text-slate-700 sm:text-[15px]">{point}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 flex items-center gap-2 rounded-lg bg-success-500/10 px-4 py-3">
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-success-500" aria-hidden="true" />
+              <p className="text-sm font-semibold text-slate-800">Help is on the way &mdash; and the estimate is free.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -85,7 +123,7 @@ export default function HomePage() {
       <section className="bg-slate-50">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h2 className="text-3xl font-extrabold text-slate-900">Our Services</h2>
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">Our Services</h2>
             <p className="mx-auto mt-3 max-w-2xl text-slate-600">
               Exterior cleaning services that make your roof, home, and property look their absolute best &mdash;
               while saving you money by making your roof and paint last longer.
@@ -114,46 +152,147 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Why us / reviews */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
-              Our customers say we&apos;re the best in the business
-            </h2>
-            <p className="mt-4 text-slate-600">
-              {siteConfig.name} is Houston, Texas&apos;s oldest (founded in {siteConfig.foundedYear}) and most
-              experienced roof cleaning, power washing, and pressure washing company. We treat every property like
-              it&apos;s our own, arrive on time, and approach each job with the professionalism that has made us
-              the best in the Houston metro area.
-            </p>
-            <div className="mt-6">
-              <p className="mb-2 text-sm font-semibold text-slate-500">See our reviews on:</p>
-              <ReviewLinks />
-            </div>
+      {/* Meet the owner */}
+      <section className="bg-primary-900">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[auto_1fr] lg:items-center lg:px-8">
+          <div className="relative mx-auto h-40 w-40 overflow-hidden rounded-2xl border-2 border-white/20 shadow-xl lg:mx-0">
+            <Image
+              src={siteConfig.owner.photo}
+              alt={`${siteConfig.owner.name}, owner of ${siteConfig.shortName}`}
+              width={168}
+              height={168}
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-black/50 to-transparent" />
           </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-            <ShieldCheck className="h-8 w-8 text-primary-600" aria-hidden="true" />
-            <h3 className="mt-3 text-xl font-bold text-slate-900">{siteConfig.freeEstimate.headline}</h3>
-            <p className="mt-2 text-sm text-slate-600">{siteConfig.freeEstimate.detail}</p>
-            <ul className="mt-4 space-y-2 text-sm text-slate-600">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-500" aria-hidden="true" />
-                No last-minute surprises &mdash; the quoted price is the price you pay.
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-500" aria-hidden="true" />
-                We do all work ourselves &mdash; never subcontracted.
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-500" aria-hidden="true" />
-                No maintenance contracts &mdash; repeat customers get a discount instead.
-              </li>
-            </ul>
-            <Link href="/contact" className="mt-6 inline-block text-sm font-semibold text-primary-600 hover:underline">
-              Request your free estimate &rarr;
+          <div className="text-center lg:text-left">
+            <p className="text-sm font-bold uppercase tracking-wide text-accent-400">Not a Franchise. Not a Call Center.</p>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              Hi, I&apos;m {siteConfig.owner.firstName}.
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-primary-100 lg:mx-0">
+              I&apos;ve been cleaning roofs and homes around Katy and Houston since {siteConfig.foundedYear}, and
+              I&apos;m still the one who shows up to give your estimate and run your job. {siteConfig.owner.credential}.
+            </p>
+            <p className="mx-auto mt-3 max-w-2xl font-semibold text-accent-400 lg:mx-0">
+              &ldquo;{siteConfig.owner.quote}&rdquo;
+            </p>
+            <Link
+              href="/about"
+              className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-white hover:underline"
+            >
+              Read my story <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Work */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-wide text-accent-600">Our Work</p>
+            <h2 className="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">See the Transformation</h2>
+            <p className="mt-2 max-w-xl text-slate-600">
+              Drag the slider to see real jobs, before and after. No stock photos &mdash; this is our actual work
+              around Katy and Houston.
+            </p>
+          </div>
+          <Link
+            href="/gallery"
+            className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary-600 hover:underline"
+          >
+            View full portfolio <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="mt-8 grid gap-6 sm:grid-cols-3">
+          {homeShowcase.map((item) => (
+            <div key={item.title}>
+              <BeforeAfterSlider beforeSrc={item.beforeSrc} afterSrc={item.afterSrc} title={item.title} />
+              <p className="mt-3 text-sm font-semibold text-slate-900">{item.title}</p>
+              <p className="text-xs text-slate-500">
+                {item.category} &middot; {item.location}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          {homeVideos.map((video) => (
+            <VideoEmbed key={video.title} youtubeId={video.youtubeId} title={video.title} />
+          ))}
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center gap-4 text-sm">
+          {siteConfig.social.youtube && (
+            <a
+              href={siteConfig.social.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary-600 hover:underline"
+            >
+              Subscribe on YouTube &rarr;
+            </a>
+          )}
+          {siteConfig.social.facebookPage && (
+            <a
+              href={siteConfig.social.facebookPage}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary-600 hover:underline"
+            >
+              Follow on Facebook &rarr;
+            </a>
+          )}
+        </div>
+      </section>
+
+      {/* Why us / reviews */}
+      <section className="bg-slate-50">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-2">
+            <div>
+              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                Our customers say we&apos;re the best in the business
+              </h2>
+              <p className="mt-4 text-slate-600">
+                {siteConfig.name} is Houston, Texas&apos;s oldest (founded in {siteConfig.foundedYear}) and most
+                experienced roof cleaning, power washing, and pressure washing company. We treat every property
+                like it&apos;s our own, arrive on time, and approach each job with the professionalism that has
+                made us the best in the Houston metro area.
+              </p>
+              <div className="mt-6">
+                <p className="mb-2 text-sm font-semibold text-slate-500">See our reviews on:</p>
+                <ReviewLinks />
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+              <ShieldCheck className="h-8 w-8 text-primary-600" aria-hidden="true" />
+              <h3 className="mt-3 text-xl font-bold text-slate-900">{siteConfig.freeEstimate.headline}</h3>
+              <p className="mt-2 text-sm text-slate-600">{siteConfig.freeEstimate.detail}</p>
+              <ul className="mt-4 space-y-2 text-sm text-slate-600">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-500" aria-hidden="true" />
+                  No last-minute surprises &mdash; the quoted price is the price you pay.
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-500" aria-hidden="true" />
+                  We do all work ourselves &mdash; never subcontracted.
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-500" aria-hidden="true" />
+                  No maintenance contracts &mdash; repeat customers get a discount instead.
+                </li>
+              </ul>
+              <Link
+                href="/contact"
+                className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-primary-600 hover:underline"
+              >
+                Request your free estimate <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -162,10 +301,10 @@ export default function HomePage() {
       <section className="bg-slate-900 text-slate-200">
         <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:px-8">
           <Bug className="mx-auto h-8 w-8 text-accent-400" aria-hidden="true" />
-          <h2 className="mt-4 text-2xl font-extrabold text-white sm:text-3xl">
+          <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
             Should You Hire Whoever Offers the Lowest Price?
           </h2>
-          <p className="mt-4 text-slate-400">
+          <p className="mt-4 leading-relaxed text-slate-400">
             Maybe &mdash; but not always. The advertised low price may not be the price you pay once add-ons get
             pitched onsite. Contractors racing to be the lowest bidder often cut corners at your expense, and
             because startup costs are low, many roof cleaning and power washing companies come and go without ever
@@ -183,12 +322,12 @@ export default function HomePage() {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
             <Clock className="h-8 w-8 text-primary-600" aria-hidden="true" />
-            <h2 className="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
               {siteConfig.warranty.headline}
             </h2>
             <p className="mt-4 text-slate-600">{siteConfig.warranty.detail}</p>
             <p className="mt-4 text-slate-600">
-              We&apos;re professionally certified by the Roof Cleaners Institute of America, Power Washers of North
+              We&apos;re professionally certified by the Roof Cleaning Institute of America, Power Washers of North
               America, and UAMCC for mold and mildew removal on all types of exterior surfaces &mdash; using
               low-pressure, damage-free water and solutions designed specifically for residential cleaning.
             </p>

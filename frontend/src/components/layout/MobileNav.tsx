@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
-import { navLinks } from "@/lib/navLinks";
+import { Menu, X, Phone } from "lucide-react";
+import { mobileNavLinks } from "@/lib/navLinks";
+import { siteConfig } from "@/lib/siteConfig";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -21,9 +22,9 @@ export function MobileNav() {
       </button>
 
       {open && (
-        <div className="absolute inset-x-0 top-full z-40 border-b border-slate-200 bg-white shadow-lg">
+        <div className="absolute inset-x-0 top-full z-40 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-slate-200 bg-white shadow-lg">
           <nav className="flex flex-col px-4 py-3">
-            {navLinks.map((link) => (
+            {mobileNavLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -33,10 +34,17 @@ export function MobileNav() {
                 {link.label}
               </Link>
             ))}
+            <a
+              href={siteConfig.phone.href}
+              className="mt-2 flex items-center justify-center gap-2 rounded-lg border border-slate-300 px-2 py-2.5 text-center text-sm font-bold text-primary-700"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              {siteConfig.phone.display}
+            </a>
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="mt-2 rounded-lg bg-accent-500 px-2 py-2.5 text-center text-sm font-semibold text-white hover:bg-accent-600"
+              className="mt-2 rounded-lg bg-accent-500 px-2 py-2.5 text-center text-sm font-bold text-white hover:bg-accent-600"
             >
               Free Estimate
             </Link>

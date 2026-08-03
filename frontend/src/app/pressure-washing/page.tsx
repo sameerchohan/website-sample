@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { AlertTriangle, CheckCircle2, XCircle, ThermometerSun } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { CTASection } from "@/components/CTASection";
+import { JsonLd } from "@/components/JsonLd";
+import { buildServiceJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Pressure Washing in Katy & Houston, TX | Driveways & Concrete",
@@ -9,6 +11,13 @@ export const metadata: Metadata = {
     "Professional pressure washing for driveways, walkways, and patios in Katy and greater Houston. We explain why pressure washing should never be used on roofs, siding, or brick.",
   alternates: { canonical: "/pressure-washing" },
 };
+
+const serviceJsonLd = buildServiceJsonLd({
+  name: "Pressure Washing",
+  description:
+    "High-pressure cleaning for concrete flatwork — driveways, walkways, porches, and patios — in Katy and greater Houston.",
+  url: "/pressure-washing",
+});
 
 const goodUses = ["Driveways", "Walkways", "Porches", "Patios"];
 
@@ -31,6 +40,7 @@ const badUses = [
 export default function PressureWashingPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd} />
       <PageHero
         eyebrow="Pressure Washing"
         title="Pressure Washing Should Only Be Used on Concrete"
@@ -99,7 +109,7 @@ export default function PressureWashingPage() {
 
       <section className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:px-8">
         <AlertTriangle className="mx-auto h-8 w-8 text-accent-500" aria-hidden="true" />
-        <h2 className="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">Not Sure Which Service You Need?</h2>
+        <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Not Sure Which Service You Need?</h2>
         <p className="mx-auto mt-3 max-w-2xl text-slate-600">
           If it&apos;s concrete, it&apos;s pressure washing. If it&apos;s your roof, siding, wood, or brick, it&apos;s
           power washing (low pressure). Not sure? Tell us what&apos;s dirty and we&apos;ll tell you the right,

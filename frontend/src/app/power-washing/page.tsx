@@ -5,6 +5,14 @@ import { CTASection } from "@/components/CTASection";
 import { JsonLd } from "@/components/JsonLd";
 import { faqCategories } from "@/lib/content/faq";
 import { siteConfig } from "@/lib/siteConfig";
+import { buildServiceJsonLd } from "@/lib/schema";
+
+const serviceJsonLd = buildServiceJsonLd({
+  name: "Power Washing",
+  description:
+    "Low-pressure exterior house washing that kills mold and mildew at the spore level on hardi plank, stucco, brick, vinyl, and wood siding without stripping paint.",
+  url: "/power-washing",
+});
 
 export const metadata: Metadata = {
   title: "Power Washing in Katy & Houston, TX | Low-Pressure House Washing",
@@ -28,6 +36,7 @@ const faqJsonLd = {
 export default function PowerWashingPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd} />
       <JsonLd data={faqJsonLd} />
       <PageHero
         eyebrow="Power Washing"
@@ -39,7 +48,7 @@ export default function PowerWashingPage() {
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
               The Best Method for House Washing
             </h2>
             <p className="mt-4 text-slate-600">
@@ -95,7 +104,7 @@ export default function PowerWashingPage() {
       <section className="bg-primary-50">
         <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:px-8">
           <CalendarClock className="mx-auto h-8 w-8 text-primary-600" aria-hidden="true" />
-          <h2 className="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
             How Often Should You Power Wash Your Home?
           </h2>
           <p className="mt-4 text-slate-600">
@@ -108,7 +117,7 @@ export default function PowerWashingPage() {
 
       {/* FAQ */}
       <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Power Washing Questions &amp; Answers</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Power Washing Questions &amp; Answers</h2>
         <p className="mt-2 text-slate-600">The questions that will make or break your experience with a power washing contractor.</p>
         <div className="mt-8 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
           {powerWashingFaq.items.map((item) => (
