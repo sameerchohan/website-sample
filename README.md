@@ -139,6 +139,15 @@ Nothing here is locked into a specific host — a few reasonable options once yo
 5. **Domain/DNS**: point Route 53 at CloudFront (frontend) and the ALB/API Gateway (backend), or put both behind a
    single CloudFront distribution with a `/api/*` origin behavior if you want one domain end-to-end.
 
+## Branching & CI/CD
+
+`main` is production, `dev` is the integration branch, and day-to-day work happens on short-lived `feature/*` /
+`fix/*` branches cut from `dev`. PRs target `dev`; `dev` periodically gets PR'd into `main` to ship. Full details,
+including the one-time GitHub branch protection setup, are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, and build for both `frontend` and `backend` on every push and
+PR to `main` or `dev`.
+
 ## GitHub repo
 
 Remote is set to `https://github.com/sameerchohan/website-sample.git` and everything is committed locally, but the
