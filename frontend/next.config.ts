@@ -5,8 +5,10 @@ const backendUrl = process.env.BACKEND_URL || "http://localhost:4000";
 
 const nextConfig: NextConfig = {
   // Standalone output produces a minimal, self-contained server bundle —
-  // ideal for a small Docker image (ECS/Fargate/App Runner on AWS).
-  output: "standalone",
+  // ideal for a small Docker image (ECS/Fargate/App Runner on AWS). Only
+  // set when explicitly building for Docker (see frontend/Dockerfile) —
+  // Vercel has its own serverless build pipeline and doesn't want this.
+  ...(process.env.DOCKER_BUILD ? { output: "standalone" as const } : {}),
   // This is an npm workspace (root node_modules), so tracing needs to look
   // one level up from frontend/ to find hoisted dependencies.
   outputFileTracingRoot: path.join(__dirname, ".."),

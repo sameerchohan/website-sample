@@ -1,4 +1,4 @@
-# Build from the monorepo root: docker build -f frontend/Dockerfile -t katy-memorial-frontend .
+# Build from the monorepo root: docker build -f frontend/Dockerfile -t roof-cleaning-frontend .
 # This is an npm workspace, so the whole repo (root package.json + lockfile)
 # is needed for `npm ci` to resolve hoisted dependencies correctly.
 
@@ -18,6 +18,7 @@ ARG NEXT_PUBLIC_SITE_URL
 ARG BACKEND_URL
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
 ENV BACKEND_URL=${BACKEND_URL}
+ENV DOCKER_BUILD=1
 RUN npm run build -w frontend
 
 FROM node:20-alpine AS runner
