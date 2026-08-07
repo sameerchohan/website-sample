@@ -9,9 +9,13 @@ const nextConfig: NextConfig = {
   // set when explicitly building for Docker (see frontend/Dockerfile) —
   // Vercel has its own serverless build pipeline and doesn't want this.
   ...(process.env.DOCKER_BUILD ? { output: "standalone" as const } : {}),
-  // This is an npm workspace (root node_modules), so tracing needs to look
-  // one level up from frontend/ to find hoisted dependencies.
-  outputFileTracingRoot: path.join(__dirname, ".."),
+  // Only needed for the Docker build: this is an npm workspace (root
+  // node_modules), so tracing needs to look one level up from frontend/ to
+  // find hoisted dependencies. On Vercel, Root Directory is already set to
+  // frontend/, and pointing tracing outside that directory breaks the
+  // build — so leave this unset there and let Vercel use its own
+  // monorepo-aware default.
+  ...(process.env.DOCKER_BUILD ? { outputFileTracingRoot: path.join(__dirname, "..") } : {}),
   // Proxies browser calls to `/api/*` through to the Express backend so the
   // frontend never has to deal with CORS, and production only needs
   // BACKEND_URL pointed at the deployed API (ECS/Lambda/etc).
