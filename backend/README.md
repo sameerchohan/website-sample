@@ -1,7 +1,7 @@
 # Backend
 
-Express 5 + TypeScript API for the Katy Memorial Roof Cleaning & Power Washing site — form submission endpoints
-only (no page rendering).
+Express 5 + TypeScript API for the roof cleaning & power washing site template — form submission endpoints only
+(no page rendering).
 
 See the [repo root README](../README.md) for full setup, architecture, and deployment notes.
 

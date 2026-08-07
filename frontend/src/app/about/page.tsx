@@ -1,37 +1,36 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Award, ShieldCheck, Wrench, Users } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { CTASection } from "@/components/CTASection";
+import { OwnerPhoto } from "@/components/OwnerPhoto";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "About Marcus Raif | Owner, Katy Memorial Roof Cleaning & Power Washing",
-  description:
-    "Meet Marcus Raif, owner-operator of Katy Memorial Roof Cleaning & Power Washing and a Master Certified Roof Cleaning Instructor for the Roof Cleaning Institute of America. Family-owned in Katy, TX since 1994.",
+  title: `About ${siteConfig.owner.name} | Owner, ${siteConfig.shortName}`,
+  description: `Meet ${siteConfig.owner.name}, owner-operator of ${siteConfig.shortName} and a ${siteConfig.owner.title.replace("Owner & ", "")}. Locally owned in Katy, TX.`,
   alternates: { canonical: "/about" },
 };
 
 const credentials = [
   {
     icon: Award,
-    title: "Master Certified Instructor",
+    title: "Certified Specialist",
     detail: siteConfig.owner.credential,
   },
   {
     icon: ShieldCheck,
     title: "PWNA Certified & Insured",
-    detail: "One of only four power washing companies in the greater Houston metro certified by the Power Washers of North America.",
+    detail: "Certified by the Power Washers of North America and fully insured on every job.",
   },
   {
     icon: Wrench,
     title: "Hands-On, Every Job",
-    detail: "Marcus and his crew do every job themselves. Nothing is ever subcontracted out.",
+    detail: `${siteConfig.owner.firstName} and the crew do every job themselves. Nothing is ever subcontracted out.`,
   },
   {
     icon: Users,
-    title: "Family-Owned Since 1994",
-    detail: `Houston's oldest roof cleaning company, still run the same way it started in ${siteConfig.foundedYear}.`,
+    title: "Locally Owned",
+    detail: `Serving Katy and the greater Houston metro since ${siteConfig.foundedYear}.`,
   },
 ];
 
@@ -49,14 +48,7 @@ export default function AboutPage() {
         <div className="grid gap-12 lg:grid-cols-[380px_1fr] lg:items-start">
           <div className="mx-auto w-full max-w-sm lg:mx-0">
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-slate-200 shadow-md">
-              <Image
-                src={siteConfig.owner.photo}
-                alt={`${siteConfig.owner.name}, owner of ${siteConfig.shortName}`}
-                fill
-                sizes="(min-width: 1024px) 380px, 90vw"
-                className="object-cover"
-                priority
-              />
+              <OwnerPhoto sizes="(min-width: 1024px) 380px, 90vw" priority />
             </div>
             <blockquote className="mt-5 border-l-2 border-accent-500 pl-4 text-lg font-semibold italic text-slate-700">
               &ldquo;{siteConfig.owner.quote}&rdquo;
@@ -69,18 +61,15 @@ export default function AboutPage() {
               Real Experience, Not a Sales Pitch
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600">
-              {siteConfig.owner.name} founded {siteConfig.shortName} in {siteConfig.foundedYear}, back when
-              &ldquo;roof cleaning&rdquo; still meant a garden hose and good intentions for most contractors. Over
-              three decades later, he&apos;s a Master Certified Roof Cleaning Instructor for the Roof Cleaning
-              Institute of America, which means he doesn&apos;t just clean roofs. He trains other roof cleaners on
-              how to do it without causing damage.
+              {siteConfig.owner.name} founded {siteConfig.shortName} in {siteConfig.foundedYear}. He&apos;s a{" "}
+              {siteConfig.owner.credential}, which means he doesn&apos;t just clean roofs. He trains other roof
+              cleaners on how to do it without causing damage.
             </p>
             <p className="mt-4 leading-relaxed text-slate-600">
-              That distinction matters. Most low-pressure &ldquo;soft washing&rdquo; companies in Houston have been
-              around a few years. {siteConfig.shortName} has been around since before most of them were founded, so
-              {" "}{siteConfig.owner.firstName} has already seen every shortcut, every bad chemical, and every
-              pressure-washer-shaped mistake that can ruin a roof, and he built his process specifically to avoid
-              all of them.
+              That distinction matters. A lot of low-pressure &ldquo;soft washing&rdquo; companies are run by
+              people learning on the job. {siteConfig.owner.firstName} has already seen every shortcut, every bad
+              chemical, and every pressure-washer-shaped mistake that can ruin a roof, and built his process
+              specifically to avoid all of them.
             </p>
             <p className="mt-4 leading-relaxed text-slate-600">
               He still gives every estimate in person, still runs every job himself, and still believes what he

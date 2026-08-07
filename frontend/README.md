@@ -1,6 +1,6 @@
 # Frontend
 
-Next.js 16 (App Router) marketing site for Katy Memorial Roof Cleaning & Power Washing.
+Next.js 16 (App Router) marketing site template for a roof cleaning & power washing company (sample data, no real business).
 
 See the [repo root README](../README.md) for full setup, architecture, and deployment notes.
 

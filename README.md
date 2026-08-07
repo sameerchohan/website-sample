@@ -1,9 +1,10 @@
-# Katy Memorial Roof Cleaning & Power Washing — Website
+# Roof Cleaning & Power Washing Website Template
 
-A sample marketing website for **Katy Memorial Roof Cleaning & Power Washing**, a Katy/Houston, TX-area exterior
-cleaning company (roof cleaning, power washing, pressure washing) founded in 1994. Built as a monorepo with a
-Next.js frontend and an Express API backend, structured so it's straightforward to point at a real domain and
-deploy to AWS.
+A sample marketing website for a fictional roof cleaning, power washing, and pressure washing company (Katy/Houston,
+TX area). **No real business, owner, phone number, or contact info** — every identifying detail lives in one file
+([`frontend/src/lib/siteConfig.ts`](frontend/src/lib/siteConfig.ts)) so this can be reskinned for a real client in
+minutes. Built as a monorepo with a Next.js frontend and an Express API backend, structured so it's straightforward
+to point at a real domain and deploy to AWS.
 
 ## Stack
 
@@ -13,9 +14,9 @@ deploy to AWS.
 | **Backend** | Express 5, TypeScript, Zod validation |
 | **Local orchestration** | npm workspaces + `concurrently`, optional Docker Compose |
 
-Content on the site (services, service areas, FAQs, certifications, etc.) comes directly from the business's
-existing copy — see [`frontend/src/lib/siteConfig.ts`](frontend/src/lib/siteConfig.ts) and
-[`frontend/src/lib/content/`](frontend/src/lib/content/) for the single source of truth.
+Site content (services, service areas, FAQs, certifications, etc.) lives in
+[`frontend/src/lib/siteConfig.ts`](frontend/src/lib/siteConfig.ts) and
+[`frontend/src/lib/content/`](frontend/src/lib/content/) — the single source of truth for reskinning this per client.
 
 ## Why this stack
 
@@ -75,7 +76,7 @@ frontend/
   src/app/               Next.js App Router pages (one folder per route)
   src/components/         Shared UI (Header, Footer, ContactForm, etc.)
   src/lib/siteConfig.ts   Business info, NAP, phone, socials, certifications — single source of truth
-  src/lib/content/        Service areas, FAQ content, gallery categories (sourced from the business's copy)
+  src/lib/content/        Service areas, FAQ content, gallery categories
   src/app/sitemap.ts       Generates /sitemap.xml
   src/app/robots.ts        Generates /robots.txt
 
@@ -89,10 +90,10 @@ backend/
 
 ## SEO decisions worth knowing about
 
-- **Consolidated Service Areas page** instead of dozens of near-duplicate city/subdivision pages. The business's
-  original site had a separate page per city, county, and subdivision (13 cities × 5 counties × 26 subdivisions,
-  repeated per service) with nearly identical text — that's a "thin/duplicate content" pattern search engines
-  have penalized for years. All of that same geographic coverage is now on one well-structured
+- **Consolidated Service Areas page** instead of dozens of near-duplicate city/subdivision pages. Older sites in
+  this industry often have a separate page per city, county, and subdivision (dozens of them, repeated per service)
+  with nearly identical text — that's a "thin/duplicate content" pattern search engines have penalized for years.
+  All of that same geographic coverage is instead on one well-structured
   [`/service-areas`](frontend/src/app/service-areas/page.tsx) page plus an `areaServed` list in the
   `HomeAndConstructionBusiness` JSON-LD in the root layout. If you specifically want standalone landing pages for a
   few high-value cities later (e.g. a dedicated `/roof-cleaning/katy-tx` page with genuinely unique content), that
@@ -102,22 +103,23 @@ backend/
 - **Metadata**: every route has a unique `<title>`/description via the Metadata API; canonical URLs are set;
   `sitemap.xml` and `robots.txt` are generated from the same route list.
 
-## Before this can go live — what I still need from you
+## Reusing this for a real client
 
-Most of this got filled in by scraping the business's real, live site (k-mpw.com) for its actual links, videos,
-and photos — see [`frontend/src/lib/siteConfig.ts`](frontend/src/lib/siteConfig.ts) for all of it. What's left:
+Every piece of business identity lives in [`frontend/src/lib/siteConfig.ts`](frontend/src/lib/siteConfig.ts) —
+company name, owner name/title/quote, phone, email, socials, review profile links, certifications. All of it is
+currently fake/blank sample data for a fictional company. To reskin for a real client:
 
-- [ ] **Fresh, unwatermarked project photos** — the 6 before/after pairs on the homepage and Gallery page are the
-      business's real project photos (pulled from their existing site), but they have the *old* site's logo/phone
-      watermark baked into the corner of each image. Fine for now; get new photography before a real launch.
-- [ ] **A real Google Business Profile URL** — the "Google" review link currently falls back to a generic Google
-      search for the business name. Swap in the direct listing URL once you have it (carries the actual star
-      rating into search results).
-- [ ] **A decision on publishing a street address** — found one in the old site's metadata (not shown publicly
-      anywhere on the current site), but publishing an exact home address is a call for the business owner to
-      make, not one I should make unilaterally. Currently only city/state are shown.
+- [ ] **Business identity** — name, legal name, tagline, founded year, description in `siteConfig.ts`
+- [ ] **Owner info** — name, title, credential, quote, and `owner.photo` (leave `""` for the built-in placeholder
+      avatar, or point it at a real photo in `frontend/public/images/owner/`)
+- [ ] **Contact info** — phone, email, address in `siteConfig.ts`
+- [ ] **Social & review links** — `social` and `reviewProfiles` in `siteConfig.ts` are blank by design; components
+      only render a link when a URL is present, so filling these in is additive
+- [ ] **Portfolio content** — `frontend/src/lib/content/gallery.ts` still has sample before/after photos and video
+      IDs from a real reference business (flagged with `TODO (sample data)` comments in that file); swap for the
+      real client's own project photos and YouTube videos
+- [ ] **Service areas** — `frontend/src/lib/content/serviceAreas.ts` (cities/counties/subdivisions)
 - [ ] **The production domain**, set via `NEXT_PUBLIC_SITE_URL`
-- [ ] **Current coupon/promo details**, if any (the Coupon page currently only points to the free-estimate offer)
 - [ ] **A real favicon/logo** — `frontend/src/app/favicon.ico` is still the Next.js default
 
 ## Path to production on AWS

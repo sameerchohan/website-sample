@@ -20,13 +20,14 @@ import { CTASection } from "@/components/CTASection";
 import { ReviewLinks } from "@/components/ReviewLinks";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { VideoEmbed } from "@/components/VideoEmbed";
+import { OwnerPhoto } from "@/components/OwnerPhoto";
 import { siteConfig } from "@/lib/siteConfig";
 import { beforeAfterShowcase, videoLibrary } from "@/lib/content/gallery";
 
 export const metadata: Metadata = {
   title: "Roof Cleaning, Power Washing & Pressure Washing in Katy & Houston, TX",
   description:
-    "Low-pressure, damage-free roof cleaning, power washing, and pressure washing in Katy and the greater Houston area. Family-owned since 1994. Free onsite estimates, 5-year warranty.",
+    "Low-pressure, damage-free roof cleaning, power washing, and pressure washing in Katy and the greater Houston area. Locally owned. Free onsite estimates, 5-year warranty.",
   alternates: { canonical: "/" },
 };
 
@@ -45,24 +46,23 @@ const homeVideos = videoLibrary.slice(0, 2);
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-primary-900">
+      {/* Hero — full-bleed background image, no card */}
+      <section className="relative flex min-h-[34rem] items-center overflow-hidden bg-primary-900 sm:min-h-[40rem]">
         <Image src="/images/hero/roofline.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-900/96 via-primary-900/88 to-primary-800/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary-900/95 via-primary-900/65 to-primary-900/35" />
 
-        <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-24">
-          <div className="flex flex-col justify-center text-white">
+        <div className="relative mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+          <div className="max-w-2xl text-white">
             <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-accent-400">
               <Droplets className="h-3.5 w-3.5" aria-hidden="true" />
               {siteConfig.tagline}
             </span>
-            <h1 className="mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
-              Houston&apos;s Oldest Roof Cleaning &amp; Power Washing Company
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+              Roof Cleaning &amp; Power Washing Done Right
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-primary-100">
-              Family-owned and operating since {siteConfig.foundedYear}, {siteConfig.shortName}
-              {" "}restores roofs, homes, and hardscapes with a low-pressure, damage-free clean, backed by a
-              5-year warranty and free onsite estimates.
+              {siteConfig.shortName} restores roofs, homes, and hardscapes with a low-pressure, damage-free
+              clean, backed by a 5-year warranty and free onsite estimates.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={siteConfig.phone.href} size="lg">
@@ -72,35 +72,6 @@ export default function HomePage() {
               <ButtonLink href="/contact" variant="ghost" size="lg">
                 Get Your Free Estimate
               </ButtonLink>
-            </div>
-          </div>
-
-          <div className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl bg-white shadow-2xl">
-            <div className="relative aspect-[4/5] w-full">
-              <Image
-                src={siteConfig.owner.photo}
-                alt={`${siteConfig.owner.name}, owner of ${siteConfig.shortName}`}
-                fill
-                sizes="(min-width: 1024px) 384px, 90vw"
-                className="object-cover"
-                priority
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent px-5 pb-4 pt-16">
-                <p className="text-xl font-extrabold text-white">{siteConfig.owner.name}</p>
-                <p className="text-sm font-medium text-primary-100">Owner, {siteConfig.shortName}</p>
-              </div>
-            </div>
-            <div className="p-6">
-              <blockquote className="text-base font-semibold italic text-slate-700">
-                &ldquo;{siteConfig.owner.quote}&rdquo;
-              </blockquote>
-              <p className="mt-3 text-sm text-slate-600">{siteConfig.owner.credential}.</p>
-              <Link
-                href="/about"
-                className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary-600 hover:underline"
-              >
-                Read my story <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
             </div>
           </div>
         </div>
@@ -170,13 +141,7 @@ export default function HomePage() {
       <section className="bg-primary-900">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[auto_1fr] lg:items-center lg:px-8">
           <div className="relative mx-auto h-56 w-56 overflow-hidden rounded-2xl border-2 border-white/20 shadow-xl lg:mx-0">
-            <Image
-              src={siteConfig.owner.photo}
-              alt={`${siteConfig.owner.name}, owner of ${siteConfig.shortName}`}
-              fill
-              sizes="224px"
-              className="object-cover"
-            />
+            <OwnerPhoto sizes="224px" />
           </div>
           <div className="text-center lg:text-left">
             <p className="text-sm font-bold uppercase tracking-wide text-accent-400">Not a Franchise. Not a Call Center.</p>
@@ -270,10 +235,10 @@ export default function HomePage() {
                 Our customers say we&apos;re the best in the business
               </h2>
               <p className="mt-4 text-slate-600">
-                {siteConfig.name} is Houston, Texas&apos;s oldest (founded in {siteConfig.foundedYear}) and most
-                experienced roof cleaning, power washing, and pressure washing company. We treat every property
-                like it&apos;s our own, arrive on time, and approach each job with the professionalism that has
-                made us the best in the Houston metro area.
+                {siteConfig.name} has been cleaning roofs and homes around Houston since{" "}
+                {siteConfig.foundedYear}. We treat every property like it&apos;s our own, arrive on time, and
+                approach each job with the professionalism that has made us a name people trust in the Houston
+                metro area.
               </p>
               <div className="mt-6">
                 <p className="mb-2 text-sm font-semibold text-slate-500">See our reviews on:</p>
@@ -324,8 +289,7 @@ export default function HomePage() {
             a professional organization or investing in proper equipment, insurance, or training.
           </p>
           <p className="mt-4 font-semibold text-white">
-            We&apos;re more than a decade older and more experienced than any other roof cleaning company in the
-            Houston area. We&apos;re not learning on your roof.
+            We&apos;ve been doing this since {siteConfig.foundedYear}. We&apos;re not learning on your roof.
           </p>
         </div>
       </section>

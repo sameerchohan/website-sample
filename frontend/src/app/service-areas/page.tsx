@@ -3,11 +3,11 @@ import { MapPin } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { CTASection } from "@/components/CTASection";
 import { serviceCities, serviceCounties, serviceSubdivisions } from "@/lib/content/serviceAreas";
+import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "Service Areas | Roof Cleaning & Power Washing Near You",
-  description:
-    "Katy Memorial Roof Cleaning & Power Washing serves Katy, Houston, and the surrounding metro, including Cypress, Fulshear, Sugar Land, Richmond, Rosenberg, Spring, The Woodlands, and more.",
+  description: `${siteConfig.name} serves Katy, Houston, and the surrounding metro, including Cypress, Fulshear, Sugar Land, Richmond, Rosenberg, Spring, The Woodlands, and more.`,
   alternates: { canonical: "/service-areas" },
 };
 

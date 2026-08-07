@@ -70,9 +70,8 @@ export default function PowerWashingPage() {
               <div>
                 <h3 className="font-bold text-slate-900">PWNA Certified &amp; Insured</h3>
                 <p className="mt-1 text-sm text-slate-600">
-                  One of only four power washing companies in the greater Houston metro certified by the Power
-                  Washers of North America. We attend PWNA&apos;s yearly conferences to stay current on techniques
-                  and cleaning solutions.
+                  Certified by the Power Washers of North America. We attend PWNA&apos;s yearly conferences to
+                  stay current on techniques and cleaning solutions.
                 </p>
               </div>
             </div>

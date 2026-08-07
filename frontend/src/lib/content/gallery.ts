@@ -3,10 +3,9 @@ export type GalleryGroup = {
   items: string[];
 };
 
-// Portfolio categories as organized on the business's existing site.
-// Image slots are placeholders (see GalleryImage component) until real
-// project photos are provided for the categories not covered by
-// beforeAfterShowcase below.
+// Portfolio categories. Image slots are placeholders (see GalleryImage
+// component) until real project photos are provided for the categories
+// not covered by beforeAfterShowcase below.
 export const portfolioGroups: GalleryGroup[] = [
   { category: "Flatwork", items: ["Walkways", "Porches", "Patios"] },
   { category: "Houses", items: ["Hardi Plank", "Vinyl", "Brick"] },
@@ -18,7 +17,10 @@ export type VideoEntry = {
   youtubeId: string;
 };
 
-// Pulled directly from the business's existing site (k-mpw.com/_htm/movies).
+// TODO (sample data): these titles/video IDs came from a real reference
+// business used while building this template and should be swapped for a
+// real client's own YouTube videos before reuse — see the note on
+// `beforeAfterShowcase` below for the same caveat on the photos.
 export const videoLibrary: VideoEntry[] = [
   { title: "Cleaning a Composite Roof, Part 1", youtubeId: "LoXEn8rhR7E" },
   { title: "Cleaning a Composite Roof, Part 2", youtubeId: "aG-SFkYml8w" },
@@ -40,11 +42,11 @@ export type BeforeAfterEntry = {
   afterSrc: string;
 };
 
-// Real project photos pulled from the business's existing site
-// (k-mpw.com/_htm/portfolio) — genuine before/after pairs with the
-// original site's watermark still baked into the image. Good enough to
-// prove real work now; swap in fresh, unwatermarked photography when
-// available for the full production launch.
+// TODO (sample data): these are real project photos from a real reference
+// business used while building this template, not a fictional company's
+// own work — they still have that business's old watermark baked into the
+// image. Fine as placeholder "what a populated gallery looks like" content,
+// but swap in a real client's own (unwatermarked) photos before reuse.
 export const beforeAfterShowcase: BeforeAfterEntry[] = [
   {
     title: "Barrel Tile Roof Cleaning",

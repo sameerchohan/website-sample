@@ -50,7 +50,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "Are you affiliated with a power washing organization, and are you insured?",
         answer:
-          "Yes. We're one of only four power washing companies in the greater Houston metro area certified by the Power Washers of North America (PWNA), and we're fully insured. We attend PWNA's yearly conferences to stay current on techniques and cleaning solutions.",
+          "Yes. We're certified by the Power Washers of North America (PWNA), and we're fully insured. We attend PWNA's yearly conferences to stay current on techniques and cleaning solutions.",
       },
       {
         question: "Do you give free onsite power washing estimates?",
